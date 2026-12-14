@@ -21,7 +21,7 @@ def part1(forest):
 def find_trees(forest):
     trees = set()
     for i in range(len(forest)):
-        for j in range(len(forest)):
+        for j in range(len(forest[i])):
             if forest[i][j] == "#":
                 trees.add((i,j))
 
@@ -29,24 +29,19 @@ def find_trees(forest):
 
 def part2(forest):
     trees = find_trees(forest)
-    found_squares = set()
     total_squares = 0
 
-    for tree in trees:
-        for tree2 in trees:
-            if tree != tree2 and tree2[0] >= tree[0] and tree2[1] >= tree[1]:
-                row_change = tree2[0] - tree[0] 
-                col_change = tree2[1] - tree[1]
-                pt3 = (tree2[0] + col_change, tree2[1] - row_change)
-                pt4 = (pt3[0] - row_change, pt3[1] - col_change)
-                potential_square = frozenset([tree, tree2, pt3, pt4])
-                if pt3 in trees and pt4 in trees and potential_square not in found_squares:
-                    found_squares.add(frozenset([tree, tree2, pt3, pt4]))
+    for r1,c1 in trees:
+        for r2,c2 in trees:
+            # col not equal to avoid double count
+            if r2 >= r1 and c2 > c1:
+                row_change = r2 - r1 
+                col_change = c2 - c1
+                pt3 = (r2 + col_change, c2 - row_change)
+                pt4 = (r1 + col_change, c1 - row_change)
+                if pt3 in trees and pt4 in trees:
                     total_squares += 1
     return total_squares
-
-
-
 
 # (forest, expected number of squares)
 tests = [
